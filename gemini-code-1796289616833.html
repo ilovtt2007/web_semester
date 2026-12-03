@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript 과제 ① — 우리 반 성적표 | 송선우</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .logo { background: #2563eb; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; }
+    nav a { text-decoration: none; color: #475569; font-size: 0.95rem; margin-left: 16px; }
+    main { max-width: 720px; margin: 48px auto; padding: 0 20px; }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; color: #0f172a; }
+    .desc { color: #64748b; margin-bottom: 24px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 12px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; color: #475569; font-weight: 600; }
+    .back { display: block; text-align: center; margin-top: 40px; color: #2563eb; text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">&lt;/&gt;</span>
+      <span>송선우의 포트폴리오</span>
+    </div>
+    <nav>
+      <a href="index.html">홈</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>JavaScript 과제 ① — 우리 반 성적표</h1>
+    <p class="desc">배열 메서드와 DOM 조작으로 만든 성적 관리 표입니다.</p>
+
+    <div class="card">
+      <div class="form-row">
+        <input type="text" id="nameInput" placeholder="학생 이름" />
+        <input type="number" id="scoreInput" placeholder="점수 (0~100)" min="0" max="100" />
+        <button id="addBtn">추가</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>번호</th>
+            <th>이름</th>
+            <th>점수</th>
+            <th>등급</th>
+          </tr>
+        </thead>
+        <tbody id="gradeBody"></tbody>
+      </table>
+    </div>
+
+    <a class="back" href="index.html">← 홈으로</a>
+  </main>
+
+  <script>
+    const students = [
+      { name: "송선우", score: 95 },
+      { name: "김민수", score: 88 },
+      { name: "이지은", score: 76 }
+    ];
+
+    function getGrade(score) {
+      if (score >= 90) return "A";
+      if (score >= 80) return "B";
+      if (score >= 70) return "C";
+      if (score >= 60) return "D";
+      return "F";
+    }
+
+    function render() {
+      const tbody = document.getElementById("gradeBody");
+      tbody.innerHTML = students.map((s, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${s.name}</td>
+          <td>${s.score}점</td>
+          <td><strong>${getGrade(s.score)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const name = document.getElementById("nameInput").value.trim();
+      const score = Number(document.getElementById("scoreInput").value);
+      if (!name || isNaN(score) || score < 0 || score > 100) {
+        alert("이름과 0~100 사이의 점수를 입력하세요.");
+        return;
+      }
+      students.push({ name, score });
+      document.getElementById("nameInput").value = "";
+      document.getElementById("scoreInput").value = "";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
